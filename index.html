@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><title>MATAMBA APP | Business</title>
+<style>
+:root{--ink:#172033;--muted:#738096;--gold:#c9a96e;--bg:#f4f6f9;--line:#e7ebf0;--nav:#111827;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{display:flex;min-height:100vh}.side{width:248px;background:var(--nav);color:#dbe2ec;padding:26px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.mark{width:40px;height:40px;border:1px solid #b99a62;border-radius:12px;display:grid;place-items:center;color:#d9bc87;font-weight:800}.brand b{letter-spacing:2px;color:white}.brand small{display:block;color:#9aa6b7;font-size:10px;letter-spacing:2px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#aeb9c9;text-align:left;padding:12px 14px;border-radius:10px}.nav button.active,.nav button:hover{background:#263244;color:white}.nav button span{display:inline-block;width:27px;color:#d2b47c}.sidefoot{margin-top:auto;color:#8390a3;font-size:12px;padding:8px}
+main{flex:1;min-width:0;padding:30px clamp(18px,4vw,48px)}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:28px;margin:4px 0 0}.date{color:var(--muted);font-size:13px}.avatar{width:40px;height:40px;border-radius:50%;background:#e8ddca;color:#6e5733;display:grid;place-items:center;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 20px #18253b08}.metric{color:var(--muted);font-size:13px}.value{font-size:25px;font-weight:750;margin:9px 0 4px;letter-spacing:-.7px}.hint{font-size:12px;color:#8a96a7}.gold{color:#9d7b42}.content{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.panel h2{font-size:16px;margin:0 0 16px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.btn{border:0;border-radius:9px;padding:10px 14px;background:#172033;color:white;font-weight:650}.btn.goldbtn{background:#b99861;color:#171d27}.btn.light{background:#f0f2f5;color:#273246}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.quick .btn{font-size:13px}.barwrap{height:170px;display:flex;align-items:end;gap:12px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:#e7dcc9;border-radius:7px 7px 2px 2px;position:relative;min-width:12px}.bar:nth-child(2n){background:#c8ad7b}.bar label{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted)}.activity{display:grid;gap:13px}.item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f0f2f5;padding-bottom:12px}.item:last-child{border:0;padding:0}.item small{display:block;color:var(--muted);margin-top:3px}.positive{color:#23845b;font-weight:700}.negative{color:#bd5b55;font-weight:700}
+.view{display:none}.view.active{display:block}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #edf0f4;font-size:13px}th{color:var(--muted);font-weight:650}.empty{color:var(--muted);padding:25px;text-align:center}.formrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:white;color:var(--ink)}.notice{font-size:12px;color:var(--muted);margin-top:12px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar input{padding:10px;border:1px solid var(--line);border-radius:9px}.mobilebrand{display:none}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.side{width:210px}}
+@media(max-width:640px){.shell{display:block}.side{width:auto;padding:12px 14px;gap:12px}.brand{padding:0}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav button span{width:auto;margin-right:5px}.sidefoot{display:none}main{padding:20px 14px}.top h1{font-size:23px}.cards{gap:9px}.card{padding:14px}.value{font-size:20px}.formrow{grid-template-columns:1fr}.top{margin-bottom:20px}}
+</style></head>
+<body><div class="shell">
+<aside class="side">
+ <div class="brand"><div class="mark">M</div><div><b>MATAMBA</b><small>BUSINESS MANAGER</small></div></div>
+ <nav class="nav" id="nav">
+  <button class="active" data-view="dashboard"><span>▦</span>Resumen</button>
+  <button data-view="sales"><span>↗</span>Ventas</button>
+  <button data-view="expenses"><span>↘</span>Gastos</button>
+  <button data-view="inventory"><span>▤</span>Inventario</button>
+  <button data-view="clients"><span>♙</span>Clientes</button>
+ </nav><div class="sidefoot">MATAMBA APP · Versión 1.0<br>Tu negocio, bajo control.</div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">Panel de control</div><h1 id="pageTitle">Resumen general</h1><div class="date" id="today"></div></div><div class="avatar">M</div></header>
+<section class="view active" id="dashboard">
+ <div class="cards">
+  <div class="card"><div class="metric">Ventas registradas</div><div class="value" id="totalSales">$0</div><div class="hint">Ingresos acumulados</div></div>
+  <div class="card"><div class="metric">Gastos registrados</div><div class="value" id="totalExpenses">$0</div><div class="hint">Salidas acumuladas</div></div>
+  <div class="card"><div class="metric">Utilidad estimada</div><div class="value gold" id="profit">$0</div><div class="hint">Ventas menos gastos</div></div>
+  <div class="card"><div class="metric">Productos en inventario</div><div class="value" id="stockCount">0</div><div class="hint">Unidades disponibles</div></div>
+ </div>
+ <div class="content">
+  <div class="panel"><div class="panelhead"><h2>Actividad comercial</h2><span class="eyebrow">Últimos 7 días</span></div><div class="barwrap" id="chart"></div><div class="quick"><button class="btn goldbtn" onclick="showForm('sale')">＋ Registrar venta</button><button class="btn light" onclick="showForm('expense')">＋ Registrar gasto</button><button class="btn light" onclick="showForm('product')">＋ Agregar producto</button></div></div>
+  <div class="panel"><h2>Movimientos recientes</h2><div class="activity" id="recent"></div></div>
+ </div>
+</section>
+<section class="view" id="sales"><div class="panel"><div class="panelhead"><h2>Historial de ventas</h2><button class="btn goldbtn" onclick="showForm('sale')">＋ Nueva venta</button></div><div class="tablewrap" id="salesTable"></div></div></section>
+<section class="view" id="expenses"><div class="panel"><div class="panelhead"><h2>Control de gastos</h2><button class="btn goldbtn" onclick="showForm('expense')">＋ Nuevo gasto</button></div><div class="tablewrap" id="expensesTable"></div></div></section>
+<section class="view" id="inventory"><div class="panel"><div class="panelhead"><h2>Productos e inventario</h2><button class="btn goldbtn" onclick="showForm('product')">＋ Nuevo producto</button></div><div class="tablewrap" id="inventoryTable"></div></div></section>
+<section class="view" id="clients"><div class="panel"><div class="panelhead"><h2>Directorio de clientes</h2><button class="btn goldbtn" onclick="showForm('client')">＋ Nuevo cliente</button></div><div class="tablewrap" id="clientsTable"></div></div></section>
+<div class="panel" id="formPanel" style="display:none;margin-top:18px"><div class="panelhead"><h2 id="formTitle">Nuevo registro</h2><button class="btn light" onclick="closeForm()">Cerrar</button></div><form id="entryForm"><div id="formFields" class="formrow"></div><button class="btn goldbtn" type="submit">Guardar registro</button></form><div class="notice">Los datos se guardan en este navegador de este dispositivo. Exporta respaldos periódicamente.</div></div>
+</main></div>
+<script>
+const KEY='matamba-business-v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"sales":[],"expenses":[],"products":[],"clients":[]}');let formType='';
+const money=n=>new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(n||0);
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function nav(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));document.getElementById('pageTitle').textContent=({dashboard:'Resumen general',sales:'Ventas',expenses:'Gastos',inventory:'Inventario',clients:'Clientes'})[view];closeForm()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)nav(b.dataset.view)});
+document.getElementById('today').textContent=new Intl.DateTimeFormat('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+function table(headers,rows){return rows.length?`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:'<div class="empty">Aún no hay registros. Agrega el primero para comenzar.</div>'}
+function render(){
+ const sales=data.sales.reduce((a,x)=>a+x.amount,0),expenses=data.expenses.reduce((a,x)=>a+x.amount,0);
+ document.getElementById('totalSales').textContent=money(sales);document.getElementById('totalExpenses').textContent=money(expenses);document.getElementById('profit').textContent=money(sales-expenses);document.getElementById('stockCount').textContent=data.products.reduce((a,x)=>a+x.stock,0);
+ document.getElementById('salesTable').innerHTML=table(['Fecha','Detalle','Cliente','Valor'],data.sales.slice().reverse().map(x=>`<tr><td>${safe(x.date)}</td><td>${safe(x.name)}</td><td>${safe(x.client||'—')}</td><td class="positive">${money(x.amount)}</td></tr>`));
+ document.getElementById('expensesTable').innerHTML=table(['Fecha','Concepto','Categoría','Valor'],data.expenses.slice().reverse().map(x=>`<tr><td>${safe(x.date)}</td><td>${safe(x.name)}</td><td>${safe(x.category)}</td><td class="negative">${money(x.amount)}</td></tr>`));
+ document.getElementById('inventoryTable').innerHTML=table(['Producto','Código','Existencias','Precio'],data.products.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.code||'—')}</td><td>${x.stock}</td><td>${money(x.price)}</td></tr>`));
+ document.getElementById('clientsTable').innerHTML=table(['Nombre','Teléfono','Correo'],data.clients.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.phone||'—')}</td><td>${safe(x.email||'—')}</td></tr>`));
+ const recent=[...data.sales.map(x=>({...x,type:'Venta'})),...data.expenses.map(x=>({...x,type:'Gasto'}))].sort((a,b)=>b.id-a.id).slice(0,5);
+ document.getElementById('recent').innerHTML=recent.length?recent.map(x=>`<div class="item"><div><b>${safe(x.name)}</b><small>${x.type} · ${safe(x.date)}</small></div><div class="${x.type==='Venta'?'positive':'negative'}">${x.type==='Venta'?'+':'−'}${money(x.amount)}</div></div>`).join(''):'<div class="empty">Tus movimientos aparecerán aquí.</div>';
+ const days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-6+i);return d});const vals=days.map(d=>data.sales.filter(x=>x.date===d.toISOString().slice(0,10)).reduce((a,x)=>a+x.amount,0));let max=Math.max(...vals,1);
+ document.getElementById('chart').innerHTML=days.map((d,i)=>`<div class="bar" style="height:${Math.max(5,vals[i]/max*145)}px"><label>${d.toLocaleDateString('es-CO',{weekday:'short'}).slice(0,2)}</label></div>`).join('');
+}
+const fields={
+ sale:[['name','Descripción de la venta','text',true],['amount','Valor (COP)','number',true],['client','Cliente','text',false],['date','Fecha','date',true]],
+ expense:[['name','Concepto del gasto','text',true],['amount','Valor (COP)','number',true],['category','Categoría','text',true],['date','Fecha','date',true]],
+ product:[['name','Nombre del producto','text',true],['code','Código / referencia','text',false],['stock','Cantidad inicial','number',true],['price','Precio de venta (COP)','number',true]],
+ client:[['name','Nombre del cliente','text',true],['phone','Teléfono','tel',false],['email','Correo electrónico','email',false]]
+};
+function showForm(type){formType=type;const titles={sale:'Registrar venta',expense:'Registrar gasto',product:'Agregar producto',client:'Agregar cliente'};document.getElementById('formTitle').textContent=titles[type];document.getElementById('formFields').innerHTML=fields[type].map(([n,l,t,r])=>`<div class="field"><label>${l}</label><input name="${n}" type="${t}" ${r?'required':''} ${n==='date'?`value="${new Date().toISOString().slice(0,10)}"`:''} ${t==='number'?'min="0" step="1"':''}></div>`).join('');document.getElementById('formPanel').style.display='block';document.getElementById('formPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeForm(){document.getElementById('formPanel').style.display='none'}
+document.getElementById('entryForm').addEventListener('submit',e=>{e.preventDefault();let obj=Object.fromEntries(new FormData(e.target));if(['sale','expense'].includes(formType)){obj.amount=Number(obj.amount)}if(formType==='product'){obj.stock=Number(obj.stock);obj.price=Number(obj.price)}obj.id=Date.now();data[{sale:'sales',expense:'expenses',product:'products',client:'clients'}[formType]].push(obj);e.target.reset();closeForm();save()});
+render();
+</script></body></html>
